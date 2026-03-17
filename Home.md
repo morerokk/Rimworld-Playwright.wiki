@@ -4,10 +4,8 @@ Playwright is an alternative scenario editor for [RimWorld.](https://rimworldgam
 
 This wiki is meant for developers who want to do one of the following:
 
-- Make an addon mod for Playwright
-- Make a mod compatibility layer for Playwright, to patch Playwright and make it compatible with another mod
-- Make a mod compatibility layer for Playwright, to add new content to Playwright if another mod is installed
-- Make your mod optionally add things to Playwright
+- [Adding content to the Playwright Designer through another mod, such as an addon, an optional dependency in your own mod, or a compatibility layer between Playwright and another mod](https://github.com/morerokk/Rimworld-Playwright/wiki/Addon-API)
+- [Resolving a compatibility issue between Playwright and another mod](https://github.com/morerokk/Rimworld-Playwright/wiki/Resolving-mod-incompatibilities)
 
 ## Parts
 

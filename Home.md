@@ -1,9 +1,38 @@
+# Playwright Wiki
+
 Playwright is an alternative scenario editor for [RimWorld.](https://rimworldgame.com/)
 
 This wiki is meant for developers who want to do one of the following:
 
 - Make an addon mod for Playwright
-- Make a mod compatibility layer for Playwright
+- Make a mod compatibility layer for Playwright, to patch Playwright and make it compatible with another mod
+- Make a mod compatibility layer for Playwright, to add new content to Playwright if another mod is installed
 - Make your mod optionally add things to Playwright
 
-This wiki is a work in progress.
+## Parts
+
+There are two parts to Playwright: the Playwright Designer, and the Scenario Parts added by Playwright.
+
+### Designer
+
+The Playwright Designer is a custom editor accessible in the main menu, which lets players pick and customize the following categories:
+
+- Origin (exactly 1)
+- Boons (any amount)
+- Factions (any amount)
+- Win Conditions (any amount)
+- Special Conditions (any amount)
+
+Each category has a myriad of possible components associated with it. Origins are largely similar to the scenarios that RimWorld offers, they define who the starting colonists are, and why they're on the planet.
+
+The Designer automatically compiles all of the player's choices down into a Scenario, and saves it as a regular RimWorld custom scenario. In short, everything done in the Playwright Designer will have to be molded to fit the scenario-shaped hole, and everything done by the designer can also be done manually.
+
+### Scenario Parts
+
+At the other end of the scenario-shaped hole is Playwright's scenario parts. These should be designed to be usable separately in Rimworld's own scenario editor! If they aren't usable separately, consider making them hidden or prefixing their name with `(internal)`.
+
+While scenario parts in Playwright are meant to expand upon the vanilla game's toolbox of scenario parts and features, they are also meant to facilitate the Playwright Designer's features. For example, the Designer lets players customize which factions are allies/neutral/enemies. Since the base game lacks the scenario parts to make that happen, Playwright adds a few parts that can be used to set a faction's starting or natural goodwill.
+
+On the other hand, the Designer lets players disable vanilla win conditions, such as the Royal Ascent or Archonexus quests. These are handled by simply reusing Rimworld's own "Disable incident" scenario parts.
+
+In short: if you make scenario parts in a Playwright addon mod, they should probably help facilitate a custom feature of your component in the designer. If you just want to make some scenario parts and nothing else, you probably don't need to make a Playwright addon, you can just add scenario parts to your mod.

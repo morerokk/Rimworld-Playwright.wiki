@@ -23,16 +23,18 @@ The Playwright Designer is a custom editor accessible in the main menu, which le
 - Win Conditions (any amount)
 - Special Conditions (any amount)
 
-Each category has a myriad of possible components associated with it. Origins are largely similar to the scenarios that RimWorld offers, they define who the starting colonists are, and why they're on the planet.
+Each category has a myriad of possible components associated with it, and addon mods can add as much of these components as they like.
 
-The Designer automatically compiles all of the player's choices down into a Scenario, and saves it as a regular RimWorld custom scenario. In short, everything done in the Playwright Designer will have to be molded to fit the scenario-shaped hole, and everything done by the designer can also be done manually.
+The Designer automatically compiles all of the player's choices down into a Scenario, and saves it as a regular RimWorld custom scenario. In short, everything done in the Playwright Designer will have to be molded to fit the scenario-shaped hole, and everything done by the designer should also be doable manually in the scenario editor. The Designer is merely a convenience.
+
+If you want the Designer to do something that Rimworld's scenarios do not support by default, that's where custom scenario parts come in:
 
 ### Scenario Parts
 
-At the other end of the scenario-shaped hole is Playwright's scenario parts. These should be designed to be usable separately in Rimworld's own scenario editor! If they aren't usable separately, consider making them hidden or prefixing their name with `(internal)`.
+At the other end of the scenario-shaped hole is Playwright's scenario parts. If possible, these should be designed to be usable separately in Rimworld's own scenario editor. If they aren't usable separately, consider making them hidden or prefixing their name with `(internal)`. It's okay to have scenario parts that seem overly specific or don't have much to configure.
 
 While scenario parts in Playwright are meant to expand upon the vanilla game's toolbox of scenario parts and features, they are also meant to facilitate the Playwright Designer's features. For example, the Designer lets players customize which factions are allies/neutral/enemies. Since the base game lacks the scenario parts to make that happen, Playwright adds a few parts that can be used to set a faction's starting or natural goodwill.
 
-On the other hand, the Designer lets players disable vanilla win conditions, such as the Royal Ascent or Archonexus quests. These are handled by simply reusing Rimworld's own "Disable incident" scenario parts.
+On the other hand, the Designer also lets players disable vanilla win conditions, such as the Royal Ascent or Archonexus quests. These are handled by simply reusing Rimworld's own "Disable incident" scenario parts.
 
-In short: if you make scenario parts in a Playwright addon mod, they should probably help facilitate a custom feature of your component in the designer. If you just want to make some scenario parts and nothing else, you probably don't need to make a Playwright addon, you can just add scenario parts to your mod.
+In short: if you want to add components to the Designer, but there are no scenario parts that accomplish what you want to do, you will also have to write custom scenario parts for the designer to add.

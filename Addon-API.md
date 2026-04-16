@@ -87,10 +87,13 @@ public class Core : Mod
     public Core(ModContentPack content) : base(content)
     {
         // If you have any hooks, register them
-        HookRegistration.RegisterScenarioPostMutated((playwrightStructure, scenario, parts) =>
+        HookRegistration.RegisterScenarioPostMutated((playwrightStructure, scenario, parts, dryRun) =>
         {
             // Code you want to run after the scenario has been built, but before it gets saved
-            playwrightStructure.WinConditions.RemoveAll(winCondition => winCondition.Id == "WinConditions.Conquest");
+            // This example always removes the Ship win condition. You can modify the scenario in any way you wish here
+            playwrightStructure.WinConditions.RemoveAll(winCondition => winCondition.Id == "WinConditions.Ship");
+            // Uses the ScenPartUtility to add a new ScenPart that enables the Pursuing Mechanoids challenge
+            // parts.Add(ScenPartUtility.MakePursuingMechanoidsPart());
         });
     }
 }
@@ -98,10 +101,10 @@ public class Core : Mod
 
 There are various other types of hooks available in which you can pass your own methods:
 
-- `RegisterScenarioPreMutated(Action<PlaywrightStructure, Scenario, List<ScenPart>> hook)`: Called right after the composer has generated a blank scenario, and before it starts processing each component.
-- `RegisterScenarioPostMutated(Action<PlaywrightStructure, Scenario, List<ScenPart>> hook)`: Called after the composer has finished generating the scenario, but before it's saved to disk.
-- `RegisterScenarioPreFaction(Action<PlaywrightStructure, Scenario, List<ScenPart>> hook)`: Called right before the composer starts to handle factions. Is not run if the player has "Customize Factions" turned off.
-- `RegisterScenarioPostFaction(Action<PlaywrightStructure, Scenario, List<ScenPart>> hook)`: Called right after the composer has handled factions. Is not run if the player has "Customize Factions" turned off.
+- `RegisterScenarioPreMutated(Action<PlaywrightStructure, Scenario, List<ScenPart>, bool> hook)`: Called right after the composer has generated a blank scenario, and before it starts processing each component.
+- `RegisterScenarioPostMutated(Action<PlaywrightStructure, Scenario, List<ScenPart>, bool> hook)`: Called after the composer has finished generating the scenario, but before it's saved to disk.
+- `RegisterScenarioPreFaction(Action<PlaywrightStructure, Scenario, List<ScenPart>, bool> hook)`: Called right before the composer starts to handle factions. Is not run if the player has "Customize Factions" turned off.
+- `RegisterScenarioPostFaction(Action<PlaywrightStructure, Scenario, List<ScenPart>, bool> hook)`: Called right after the composer has handled factions. Is not run if the player has "Customize Factions" turned off.
 - `RegisterPlaywrightWindowPreWindowContents(Action<PlaywrightWindow, PlaywrightStructure, Rect> hook)`: Called right before the Playwright window starts drawing to the screen. It is safe to call GUI code here if you need to, but this method is largely meant to auto-resolve conflicting or mutually exclusive settings (such as enforcing some custom setting that may only be enabled on 1 component at a time).
 - `RegisterPlaywrightWindowPostWindowContents(Action<PlaywrightWindow, PlaywrightStructure, Rect> hook)`: Called after the Playwright window has finished drawing to the screen. It is safe to call GUI code here if you need to, but this method is largely meant to auto-resolve conflicting or mutually exclusive settings (such as enforcing some custom setting that may only be enabled on 1 component at a time).
 - `RegisterPlaywrightDefaultStructure(Action<PlaywrightStructure> hook)`: Called when a default Playwright structure is created, usually when the player opens the Playwright window. Use this to change, add or remove default selections (such as auto-selecting win conditions).

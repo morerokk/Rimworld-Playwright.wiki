@@ -2,9 +2,9 @@
 
 Playwright comes with an Addon API to make it easier to add new content, or even to register your own functions to be called when certain things happen in the Playwright designer.
 
-[A great example of this](https://github.com/morerokk/Rimworld-Playwright/tree/master/Source/Compat/Playwright.Compat.MortsCorporationFaction) can be found in Playwright's own compatibility layer for [The Corporation - Mort's Factions](https://steamcommunity.com/sharedfiles/filedetails/?id=2974334010). This compatibility layer adds a new Origin if The Corporation is installed.
+[A great example of this](https://github.com/morerokk/Rimworld-Playwright/tree/master/Source/Compat/Playwright.Compat.MortsCorporationFaction) can be found in Playwright's own compatibility layer for [The Corporation - Mort's Factions](https://steamcommunity.com/sharedfiles/filedetails/?id=2974334010). This compatibility layer adds a new Origin, Boon and Win Condition if The Corporation is installed.
 
-Start by adding Playwright.dll as a reference in your project to use these classes.
+Start by adding Playwright.dll as a reference in your C# project.
 
 ## Component Registration
 
@@ -17,6 +17,11 @@ public class CorporateOrigin : OriginComponent
     public override string Id => "Origins.Compat_MF_Corporate";
     // Only available if Royalty is also installed. This is redundant for this particular mod but serves as an example.
     public override bool IsAvailable => ModsConfig.RoyaltyActive;
+    // Based on an existing scenario, this takes away a lot of work we need to do otherwise
+    public override ScenarioDef BasedOnScenario => DefOfs.ScenarioDefOf.Playwright_MF_Corporate;
+
+    // If overridden, this origin can add default-selected boons or other components, for things that should be "suggested" by the origin but not hard-required. Hard-required stuff probably has to go into the scenario XML's scenparts or added in MutateScenario().
+    public override List<BoonComponent> DefaultBoons => new List<BoonComponent>() { new ExtraItemsBoon() };
 
     public override void MutateScenario(Scenario scenario, List<ScenPart> scenarioParts)
     {
@@ -26,7 +31,7 @@ public class CorporateOrigin : OriginComponent
 }
 ```
 
-The static class `Rokk.Playwright.Addons.ComponentRegistration` can be used to register new components, such as Origins, Factions, Win Conditions or Special Conditions. A good place to do this is in your mod's main file (usually `Core.cs`).
+The static class `Rokk.Playwright.Addons.ComponentRegistration` can be used to register new components, such as Origins, Boons, Factions, Win Conditions or Special Conditions. A good place to do this is in your mod's main file (usually `Core.cs`).
 
 ```csharp
 using Rokk.Playwright.Addons;
@@ -41,21 +46,12 @@ public class Core : Mod
 }
 ```
 
-You also want to add translations to your mod's translation XML files, so that your origin has a name and description in the Designer.
+You also want to add translations to your mod's translation XML files, so that your origin has a name and description in the Designer. If your origin is based on an existing scenario of your own (whether this scenario is hidden or not), you only need the Origin's name. Otherwise, also fill in the other ones such as `Description`. Basing your Origin on a scenario is heavily recommended, but not required.
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
 <LanguageData>
 
  <Playwright.Components.Origins.Compat_MF_Corporate>Corporate</Playwright.Components.Origins.Compat_MF_Corporate>
- <Playwright.Components.Origins.Compat_MF_Corporate.Description>5 corporate goons sent down by a subsidiary of The Corporation to analyze the planet hands-on. The Subdirector of the subsidiary might be interested in mountains of paperwork, assessing whether it's worthwhile to send a freighter to this planet.</Playwright.Components.Origins.Compat_MF_Corporate.Description>
- <Playwright.Components.Origins.Compat_MF_Corporate.Description.Short>Corporate goons sent down by The Corporation to analyze the planet hands-on.</Playwright.Components.Origins.Compat_MF_Corporate.Description.Short>
- <Playwright.Components.Origins.Compat_MF_Corporate.Summary>- Choose 5 colonists (out of 10)
-- Every colonist starts with a Full-Time Employee title with The Corporation.
-- You are Allied with The Corporation by default.
-- You are Enemies with The Cyberpunks by default.
-- Start with some basic supplies.
-- Random junk like steel and wood is scattered around the map.</Playwright.Components.Origins.Compat_MF_Corporate.Summary>
- <Playwright.Components.Origins.Compat_MF_Corporate.SuggestedIdeo>Corporate</Playwright.Components.Origins.Compat_MF_Corporate.SuggestedIdeo>
 
 </LanguageData>
 ```

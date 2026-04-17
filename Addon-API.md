@@ -106,3 +106,22 @@ There are various other types of hooks available in which you can pass your own 
 - `RegisterPlaywrightDefaultStructure(Action<PlaywrightStructure> hook)`: Called when a default Playwright structure is created, usually when the player opens the Playwright window. Use this to change, add or remove default selections (such as auto-selecting win conditions).
 
 The `bool` parameter in the above functions is used to determine if this is a "dry run" of the Scenario generation. A "dry run" is used to show the scenario's summary as preview in the Playwright designer, it means the Scenario isn't actually being made and saved yet. If true, the currently being generated scenario is only being used for preview purposes. If false, the user has clicked the "Create Scenario" button and this is a real scenario that's being saved. How useful that is, is up to you. The parameter has been provided for posterity, ideally you would not need to check for it so that the scenario summary always remains accurate.
+
+# Handling known errors
+
+Sometimes you run into a known edge case or exceptional circumstance which means that your component or hook function can't do its work. For example, some Playwright components don't work properly with the "The Anomaly" scenario, due to its unique pawn configpage adding a ghoul.
+
+Throwing a regular Exception here would be overkill, as this would spam errors and fail the scenario from being generated, with no helpful information displayed to the user. Instead, you can throw a `Rokk.Playwright.Exceptions.PlaywrightBuilderException`:
+
+```csharp
+public override void MutateScenario(Scenario scenario, List<ScenPart> scenarioParts)
+{
+    if (!scenarioParts.Any(part => part.someCondition))
+    {
+        throw new PlaywrightBuilderException("My Boon: A scenario part is not fooing the bar. Please deselect My Boon or select a different Origin.");
+    }
+    scenarioParts.Add(ScenPartUtility.MakeStartWithHonorPart(DefOfs.FactionDefOf.MF_Corporation, 7, 1f, PawnGenerationContext.PlayerStarter, true));
+}
+```
+
+This will show a more helpful error message to the user directly and catch the error without letting the exception propagate.

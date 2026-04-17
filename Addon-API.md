@@ -107,7 +107,7 @@ There are various other types of hooks available in which you can pass your own 
 
 The `bool` parameter in the above functions is used to determine if this is a "dry run" of the Scenario generation. A "dry run" is used to show the scenario's summary as preview in the Playwright designer, it means the Scenario isn't actually being made and saved yet. If true, the currently being generated scenario is only being used for preview purposes. If false, the user has clicked the "Create Scenario" button and this is a real scenario that's being saved. How useful that is, is up to you. The parameter has been provided for posterity, ideally you would not need to check for it so that the scenario summary always remains accurate.
 
-# Handling known errors
+## Handling known errors
 
 Sometimes you run into a known edge case or exceptional circumstance which means that your component or hook function can't do its work. For example, some Playwright components don't work properly with the "The Anomaly" scenario, due to its unique pawn configpage adding a ghoul.
 

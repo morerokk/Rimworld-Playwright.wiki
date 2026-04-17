@@ -13,7 +13,7 @@ There are two parts to Playwright: the Playwright Designer, and the Scenario Par
 
 ### Designer
 
-The Playwright Designer is a custom editor accessible in the main menu, which lets players pick and customize the following categories:
+The Playwright Designer is basically a scenario generator that outputs RimWorld custom scenarios, meaning they can be selected, edited or even published to the workshop. The Playwright designer is a custom editor window accessible in the main menu, which lets players pick and customize the following categories:
 
 - Origin (exactly 1)
 - Boons (any amount)

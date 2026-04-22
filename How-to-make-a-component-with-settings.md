@@ -47,7 +47,7 @@ public class PlanetkillerSpecialCondition : SpecialConditionComponent
 
 Simply override the `DoSettingsContents` method, and you can put whatever you want in there. Use `ExposeData` to save any values that need to be saved with your component, to be loaded later. The editor will automatically make sure that there is enough space:
 
-<img width="1282" height="841" alt="image" src="https://github.com/user-attachments/assets/2c29224b-b6b4-43b5-b41d-89cf8e6b6a73" />
+<img alt="Planetkiller settings" src="https://github.com/user-attachments/assets/2c29224b-b6b4-43b5-b41d-89cf8e6b6a73" />
 
 ## Dealing with changing height
 
@@ -112,7 +112,7 @@ public class ExampleBoon : BoonComponent
 
 It will look like this in the editor:
 
-<img width="1289" height="844" alt="image" src="https://github.com/user-attachments/assets/df663176-eaad-4cda-8158-ec98731abe0a" />
+<img alt="Example boon settings" src="https://github.com/user-attachments/assets/df663176-eaad-4cda-8158-ec98731abe0a" />
 
 Pressing the button will add a number to the list, and correctly expand the settings contents to fit. Likewise, pressing the remove button will remove the number from the list and shrink the contents to fit. This can be done by calling `InvalidateGroup()` on the listing whenever the content has been changed. This will refresh the automatically calculated height of all the editor components. You can call `Invalidate()` instead if it's *only* your own editor that has changed.
 

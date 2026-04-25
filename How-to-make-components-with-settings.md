@@ -84,6 +84,8 @@ public class ExampleBoon : BoonComponent
             Rect deleteButtonRect = boonContentListing.GetRect(0f);
             deleteButtonRect.height = 35f;
 
+            boonContentListing.Label(number);
+
             if (PlaywrightDrawHelper.DrawButtonInTopRight(deleteButtonRect, deleteTex, 0f, 0.4f))
             {
                 Numbers.Remove(number);

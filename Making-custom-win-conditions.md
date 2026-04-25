@@ -1,0 +1,99 @@
+# Win Conditions
+
+Win Conditions are a bit of an oddball, since RimWorld has very rigid and strictly defined win conditions that tend to involve either finishing a major questline, or escaping the planet. This means that to make your own win conditions, you will probably have to make a custom ScenPart. You are free to implement your own win conditions in any way you wish of course, but this page will tell you the recommended way to do so.
+
+For this purpose, Playwright provides an abstract ScenPart class: `Rokk.Playwright.ScenParts.ScenPart_WinCondition`, [which you can find in the source.](https://github.com/morerokk/Rimworld-Playwright/blob/master/Source/Playwright/ScenParts/ScenPart_WinCondition.cs)
+
+Let's take a look at [WinCondition_Colony](https://github.com/morerokk/Rimworld-Playwright/blob/master/Source/Playwright/ScenParts/WinCondition_Colony.cs) as an easy example, which wins the game when the player has 30+ colonists:
+
+```csharp
+public class WinCondition_Colony : ScenPart_WinCondition
+{
+    public int Colonists = 30;
+    private string ColonistsBuffer = "30";
+
+    public override void DoEditInterface(Listing_ScenEdit listing)
+    {
+        var scenPartRect = listing.GetScenPartRect(this, RowHeight * 3);
+        var helper = new ScenPartDrawHelper(scenPartRect, RowHeight, 3);
+
+        Widgets.IntEntry(helper.NextRect(), ref Colonists, ref ColonistsBuffer);
+        if (Colonists < 1)
+        {
+            Colonists = 1;
+            ColonistsBuffer = "1";
+        }
+
+        helper.Skip(1);
+
+        if (Widgets.ButtonText(helper.NextRect(), "?"))
+        {
+            DoHelpButton();
+        }
+    }
+
+    public override IEnumerable<string> GetSummaryListEntries(string tag)
+    {
+        if (tag == SummaryTag)
+        {
+            yield return "Playwright.ScenParts.WinCondition_Colony.Summary".Translate(Colonists);
+        }
+    }
+
+    protected override void DoHelpButton()
+    {
+        Find.WindowStack.Add(new InfoPopupWindow("Playwright.ScenParts.WinCondition_Colony.Help".Translate()));
+    }
+
+    public override void Tick()
+    {
+        // Always run base.Tick(). This handles the fade to white countdown, and showing the credits once the fade is done.
+        // You can skip running this if you want to use your own fade logic, or if you call WinGame() directly without fade.
+        base.Tick();
+        if (Won)
+        {
+            return;
+        }
+
+        // Winning is kind of rare (tends to only happen once per run after all).
+        // When making a Win Condition, limit how often your check runs. This one runs once every 3000 ticks.
+        // Try to stagger the numbers so you're not "doing nothing" most of the time,
+        // and then suddenly checking a whole bunch of win conditions all on the same tick.
+        // If your win condition checks are even slightly laggy, this would result in noticeable lagspikes.
+        if (Find.TickManager.TicksGame % 3000 == 0)
+        {
+            int playerPawnCount = PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_OfPlayerFaction
+                .Count(p => !p.IsAnimal);
+
+            if (playerPawnCount >= Colonists)
+            {
+                FadeOutAndWinGame(
+                    "Playwright.ScenParts.WinCondition_Colony.WinIntro",
+                    "Playwright.ScenParts.WinCondition_Colony.WinEnding",
+                    "Playwright.ScenParts.WinCondition_Colony.WinColonists"
+                );
+            }
+        }
+    }
+
+    public override void ExposeData()
+    {
+        // Always run base.ExposeData()! This handles saving the "Won" flag.
+        base.ExposeData();
+        Scribe_Values.Look(ref Colonists, nameof(Colonists));
+        ColonistsBuffer = Colonists.ToString();
+    }
+}
+```
+
+And... that's it! The game will automatically call this scenario part's `Tick()` method. Every 3000 ticks, this ScenPart will check if the player has the required amount of colonists, and if so, will fade to white and win the game, rolling credits.
+
+You can put absolutely any kind of win condition check in here that you want, and I find this the easiest way to do so. But if you are certain that your win condition involves some other event that you either call yourself or put in patches for, you may not need to override the `Tick()` method, and you can just handle it in your own code. See [WinCondition_SellItems](https://github.com/morerokk/Rimworld-Playwright/blob/master/Source/Playwright/ScenParts/WinCondition_SellItems.cs) for a good example of this.
+
+## Credits text
+
+The `FadeOutAndWinGame` method above expects a few translation keys to use, to determine the text to show in the win screen.
+
+- `WinIntro`: the first text that the player sees, such as "You've defeated your enemies!".
+- `WinEnding`: the last text that the player sees, an outro of sorts, such as "Having defeated all your enemies, no one is left to oppose you. You might stay here on this planet, or leave for greener, bloodier pastures. Only time will tell."
+- `WinColonists`: the template text used to list out the "spotlight" colonists. If no spotlight colonists are provided, this text includes everyone. Example: "\n\nThese soldiers have won the battle, and the war:\n\n{0}"

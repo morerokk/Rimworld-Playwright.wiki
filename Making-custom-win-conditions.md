@@ -2,6 +2,8 @@
 
 Win Conditions are a bit of an oddball, since RimWorld has very rigid and strictly defined win conditions that tend to involve either finishing a major questline, or escaping the planet. This means that to make your own win conditions, you will probably have to make a custom ScenPart. You are free to implement your own win conditions in any way you wish of course, but this page will tell you the recommended way to do so.
 
+## Making a ScenPart
+
 For this purpose, Playwright provides an abstract ScenPart class: `Rokk.Playwright.ScenParts.ScenPart_WinCondition`, [which you can find in the source.](https://github.com/morerokk/Rimworld-Playwright/blob/master/Source/Playwright/ScenParts/ScenPart_WinCondition.cs)
 
 Let's take a look at [WinCondition_Colony](https://github.com/morerokk/Rimworld-Playwright/blob/master/Source/Playwright/ScenParts/WinCondition_Colony.cs) as an easy example, which wins the game when the player has 30+ colonists:
@@ -14,6 +16,10 @@ public class WinCondition_Colony : ScenPart_WinCondition
 
     public override void DoEditInterface(Listing_ScenEdit listing)
     {
+        // Initialize the draw helper for scenpart editors.
+        // The "3" here is the number of rows that the editor should have.
+        // helper.NextRect() gets a rect for the next row.
+        // helper.Skip(1) leaves a 1-row gap.
         var scenPartRect = listing.GetScenPartRect(this, RowHeight * 3);
         var helper = new ScenPartDrawHelper(scenPartRect, RowHeight, 3);
 
@@ -90,7 +96,7 @@ And... that's it! The game will automatically call this scenario part's `Tick()`
 
 You can put absolutely any kind of win condition check in here that you want, and I find this the easiest way to do so. But if you are certain that your win condition involves some other event that you either call yourself or put in patches for, you may not need to override the `Tick()` method, and you can just handle it in your own code. See [WinCondition_SellItems](https://github.com/morerokk/Rimworld-Playwright/blob/master/Source/Playwright/ScenParts/WinCondition_SellItems.cs) for a good example of this.
 
-## Credits text
+### Credits text
 
 The `FadeOutAndWinGame` method above expects a few translation keys to use, to determine the text to show in the win screen.
 
@@ -101,3 +107,15 @@ The `FadeOutAndWinGame` method above expects a few translation keys to use, to d
 You may want to provide your own list of pawns for the `spotlightPawns` parameter if you only want to show certain colonists here. For instance, the Royal Titles win condition only lists colonists that have the royal title that counted for the win condition.
 
 The `showLeftBehindPawns` parameter dictates if pawns that aren't in the spotlight should be shown under "These colonists were left behind". This defaults to false, as most win conditions don't involve leaving the planet, and so any non-spotlight pawns are simply excluded from the credits. "In memory of" is always shown by the game for dead colonists.
+
+### ScenPartDrawHelper and the Help button
+
+You may notice that a `ScenPartDrawHelper` is used in the above code for the scenpart edit interface. This is just a helper class to manage rects more easily. The code should be self-explanatory, you initialize it with the number of rows your scenpart editor will have (this can be a dynamic number if your scenpart has to grow/shrink), and you can get rects from it to use in widgets.
+
+The `DoHelpButton()` method is abstract and therefore mandatory when extending. Theoretically you could make this a no-op and just not call it from your edit interface, but it's expected to be mandatory because Rimworld's default scenario editor is quite anemic when it comes to explaining what a part does, how to use it, and if there are any edge cases. You are encouraged to provide information to the player.
+
+## Making a Playwright component for your Win Condition
+
+You _can_ make a Win Condition component so that your Win Condition scenpart is usable in the Playwright designer. This works the same way as adding any other component. Check the [Addon API](https://github.com/morerokk/Rimworld-Playwright/wiki/Addon-API) and [Making components with settings](https://github.com/morerokk/Rimworld-Playwright/wiki/Making-components-with-settings) pages for more information on how to do so.
+
+The above `Colony` example has a Win Condition component equivalent in the [ColonyWinCondition](https://github.com/morerokk/Rimworld-Playwright/blob/master/Source/Playwright/Components/WinConditions/ColonyWinCondition.cs) class.

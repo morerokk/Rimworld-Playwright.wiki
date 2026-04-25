@@ -46,17 +46,22 @@ public class Core : Mod
 }
 ```
 
-You also want to add translations to your mod's translation XML files, so that your origin has a name and description in the Designer. If your origin is based on an existing scenario of your own (whether this scenario is hidden or not), you only need the Origin's name. Otherwise, also fill in the other ones such as `Description`. Basing your Origin on a scenario is heavily recommended, but not required.
+You also want to add translations to your mod's translation XML files, so that your origin has a name in the Designer. If your origin is based on an existing scenario of your own (whether this scenario is hidden or not), you only need the Origin's name. Otherwise, also fill provide a `Description` and `DescriptionShort`. Basing your Origin on a scenario is heavily recommended, but not required.
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
 <LanguageData>
 
  <Playwright.Components.Origins.Compat_MF_Corporate>Corporate</Playwright.Components.Origins.Compat_MF_Corporate>
+ <!-- You only need to provide the following two keys if you didn't base this origin on a scenario. If you based this on a scenario but still want to provide a different text, override DescriptionTranslated and DescriptionShortTranslated in your origin component's code. -->
+ <Playwright.Components.Origins.Compat_MF_Corporate.DescriptionShort>Corporate goons sent to fill out paperwork.</Playwright.Components.Origins.Compat_MF_Corporate.DescriptionShort>
+ <Playwright.Components.Origins.Compat_MF_Corporate.Description>5 Corporate goons sent to fill out paperwork. The subsidiary of the megacorporation would like to see mountains of paperwork filled out.</Playwright.Components.Origins.Compat_MF_Corporate.Description>
 
 </LanguageData>
 ```
 
 And that's it! Your custom Origin is now usable in Playwright.
+
+For Boons, Win Conditions and Special Conditions, providing a `DescriptionShort` and `Description` is mandatory by default, as the editor uses these to provide tooltips and descriptions in the component UI.
 
 Keep in mind that the default translation keys for all components assume the format of `Playwright.Components.(id)`. You are free to override the `Description`, `DescriptionTranslated` and so forth virtual properties in your own component, if you don't need them or want to implement them differently.
 

@@ -29,7 +29,7 @@ If you want the Designer to do something that Rimworld's scenarios do not suppor
 
 ### Scenario Parts
 
-At the other end of the scenario-shaped hole is Playwright's scenario parts. If possible, these should be designed to be usable separately in Rimworld's own scenario editor. If they aren't usable separately, consider making them hidden or prefixing their name with `(internal)`. It's okay to have scenario parts that seem overly specific or don't have much to configure.
+At the other end of the scenario-shaped hole is Playwright's scenario parts. If possible, these should be designed to be usable separately in Rimworld's own scenario editor. If they aren't usable separately, consider making them hidden or prefixing their name with `(internal)`. It's okay to have scenario parts that seem overly specific or don't have much to configure (vanilla RimWorld does this a lot, but you should make things configurable where possible).
 
 While scenario parts in Playwright are meant to expand upon the vanilla game's toolbox of scenario parts and features, they are also meant to facilitate the Playwright Designer's features. For example, the Designer lets players customize which factions are allies/neutral/enemies. Since the base game lacks the scenario parts to make that happen, Playwright adds a few parts that can be used to set a faction's starting or natural goodwill.
 

@@ -31,8 +31,8 @@ If you want the Designer to do something that Rimworld's scenarios do not suppor
 
 At the other end of the scenario-shaped hole is Playwright's scenario parts. If possible, these should be designed to be usable separately in Rimworld's own scenario editor. If they aren't usable separately, consider making them hidden or prefixing their name with `(internal)`. It's okay to have scenario parts that seem overly specific or don't have much to configure (vanilla RimWorld does this a lot, but you should make things configurable where possible).
 
-While scenario parts in Playwright are meant to expand upon the vanilla game's toolbox of scenario parts and features, they are also meant to facilitate the Playwright Designer's features. For example, the Designer lets players customize which factions are allies/neutral/enemies. Since the base game lacks the scenario parts to make that happen, Playwright adds a few parts that can be used to set a faction's starting or natural goodwill.
+Playwright's scenparts are meant to expand the vanilla toolbox of scenario parts and features, and also to support the Playwright Designer's features. Example: the Designer lets players customize which factions are allies/neutral/enemies, and to remove factions automatically. Since the base game lacks the scenario parts to make that happen, Playwright adds a few parts that can be used to set a faction's starting or natural goodwill, or auto-remove a faction on the pre world generate screen.
 
-On the other hand, the Designer also lets players disable vanilla win conditions, such as the Royal Ascent or Archonexus quests. These are handled by simply reusing Rimworld's own "Disable incident" scenario parts.
+Making custom scenparts is not always necessary. Example: the designer lets players disable vanilla win conditions, such as the Royal Ascent or Archonexus quests. These are handled by simply reusing Rimworld's own "Disable incident" scenario parts.
 
-In short: if you want to add components to the Designer, but there are no scenario parts that accomplish what you want to do, you will also have to write custom scenario parts for the designer to add.
+tl;dr: the ScenParts is where the magic should happen, the Playwright Designer is just a convenience tool to wrangle the scenparts more easily.

@@ -26,7 +26,7 @@ public class CorporateOrigin : OriginComponent
     public override void MutateScenario(Scenario scenario, List<ScenPart> scenarioParts)
     {
         // Same thing as the base Empire origin, but with The Corporation from Mort's Factions - The Corporation instead.
-        scenarioParts.Add(ScenPartUtility.MakeStartWithHonorPart(DefOfs.FactionDefOf.MF_Corporation, 7, true));
+        scenarioParts.Add(ScenPartUtils.MakeStartWithHonorPart(DefOfs.FactionDefOf.MF_Corporation, 7, true));
     }
 }
 ```

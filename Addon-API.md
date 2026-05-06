@@ -135,3 +135,5 @@ public override void MutateScenario(Scenario scenario, List<ScenPart> scenarioPa
 This will show a more helpful error message to the user directly and catch the error without letting the exception propagate.
 
 This exception is gracefully caught and handled in the Playwright window review page, and when clicking "Create Scenario". You can throw this exception from any `MutateScenario` override and from any scenario-related hook function.
+
+Any other exceptions are not caught, and will propagate and log an error as per usual.

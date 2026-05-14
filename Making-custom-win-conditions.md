@@ -112,7 +112,7 @@ The `showLeftBehindPawns` parameter dictates if pawns that aren't in the spotlig
 
 You may notice that a `ScenPartDrawHelper` is used in the above code for the scenpart edit interface. This is just a helper class to manage rects more easily. The code should be self-explanatory, you initialize it with the number of rows your scenpart editor will have (this can be a dynamic number if your scenpart has to grow/shrink), and you can get rects from it to use in widgets.
 
-The `DoHelpButton()` method is abstract and therefore mandatory when extending. Theoretically you could make this a no-op and just not call it from your edit interface, but it's expected to be mandatory because Rimworld's default scenario editor is quite anemic when it comes to explaining what a part does, how to use it, and if there are any edge cases. You are encouraged to provide information to the player.
+The `DoHelpButton()` method is abstract, and therefore you are required to extend it. You *could* make this a no-op and just not call it from your edit interface... but Rimworld's default scenario editor is quite anemic when it comes to explaining what a part does, how to use it, and if there are any edge cases. You are encouraged to use the help button to provide information to the player. The recommended way of doing this is by adding an `InfoPopupWindow` window to the stack, as seen in the above example.
 
 ## Making a Playwright component for your Win Condition
 

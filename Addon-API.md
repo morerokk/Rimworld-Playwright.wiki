@@ -6,9 +6,9 @@ Playwright comes with an Addon API to make it easier to add new content, or even
 
 Start by adding Playwright.dll as a reference in your C# project.
 
-## Component Registration
+## Component Creation
 
-Let's say you made a custom component:
+Let's say you want to make a custom component. The code will look something like this:
 
 ```csharp
 public class CorporateOrigin : OriginComponent

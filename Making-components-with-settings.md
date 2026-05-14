@@ -51,7 +51,7 @@ Simply override the `DoSettingsContents` method, and you can put whatever you wa
 
 ## Dealing with changing height
 
-It's quite possible (and common) for a component's settings listing to change its height. When adding/removing items to lists or dealing with changing text that may potentially wrap into a new line, you can call the `Invalidate()` or `InvalidateGroup()` methods on the listing. A good example of this can be found in the [Extra Animals](https://github.com/morerokk/Rimworld-Playwright/blob/master/Source/Playwright/Components/Boons/ExtraAnimalsBoon.cs) Boon source code.
+It's quite possible (and common) for a component's settings listing to change its height, such as when adding/removing items from lists, or dealing with text changes. Whenever the height of your UI changes, you can call the `Invalidate()` or `InvalidateGroup()` methods on the listing to recalculate the height. A good example of this can be found in the [Extra Animals](https://github.com/morerokk/Rimworld-Playwright/blob/master/Source/Playwright/Components/Boons/ExtraAnimalsBoon.cs) Boon source code.
 
 But for this page, let's look at a simple example component instead:
 

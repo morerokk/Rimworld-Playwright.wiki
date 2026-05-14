@@ -1,6 +1,6 @@
 # Settings
 
-Programming user interfaces in RimWorld can be tough, and also very tedious. Playwright comes with a few built-in helpers tailored towards both the Playwright designer and the scenario part editor. This page will focus on components.
+Programming user interfaces in RimWorld can be tough, and also very tedious. Playwright comes with a few built-in helpers tailored towards both the Playwright designer and the scenario part editor. This page will focus on the Playwright designer side of things.
 
 If you want to add settings to your Playwright component, this is fairly easy. Each component has a `DoSettingsContents` method that you can override. It has the following signature:
 

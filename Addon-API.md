@@ -67,13 +67,15 @@ Keep in mind that the default translation keys for all components assume the for
 
 You may notice that the `ComponentRegistration` API requires a constructed instance. That means your Component should be safe to construct, even if another DLC/Mod it depends on is not available (`IsAvailable` is false).
 
-Registering Boons, Factions, Win Conditions and Special Conditions works largely the same way. Here's a list:
+Registering Boons, Factions, Win Conditions and Special Conditions works largely the same way. A list of available methods:
 
 - `RegisterOrigin(OriginComponent origin)`
 - `RegisterBoon(BoonComponent boon)`
 - `RegisterFaction(FactionComponent faction)`
 - `RegisterWinCondition(WinConditionComponent winCondition)`
 - `RegisterSpecialCondition(SpecialConditionComponent specialCondition)`
+
+If you want to add settings to your component, [check the "Making components with settings" page.](https://github.com/morerokk/Rimworld-Playwright/wiki/Making-components-with-settings)
 
 ## Hook Registration
 

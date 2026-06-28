@@ -80,7 +80,7 @@ public class ExampleBoon : BoonComponent
         // Read a copy of the list so we can remove items inside the loop
         foreach (int number in Numbers.ToList())
         {
-            // Get a rect from the listing, height is 0f so it can overlap the space taken up by the number
+            // Get a rect from the listing to use for the delete button. Height is 0f so that it doesn't actually reserve any space
             Rect deleteButtonRect = boonContentListing.GetRect(0f);
             deleteButtonRect.height = 35f;
 

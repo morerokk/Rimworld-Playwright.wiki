@@ -31,14 +31,17 @@ public class CorporateOrigin : OriginComponent
 }
 ```
 
-The static class `Rokk.Playwright.Addons.ComponentRegistration` can be used to register new components, such as Origins, Boons, Factions, Win Conditions or Special Conditions. You should probably do this in a class marked with the `[StaticConstructorOnStartup]` attribute. For sake of documentation (and because this example doesn't use Defs or non-code assets in the constructor), let's keep it simple and do it in the mod's main file (usually `Core.cs`).
+The static class `Rokk.Playwright.Addons.ComponentRegistration` can be used to register new components, such as Origins, Boons, Factions, Win Conditions or Special Conditions. You should probably do this in a class marked with the `[StaticConstructorOnStartup]` attribute. You *can* do this in your mod's constructor, but you shouldn't.
+
+Here's an example of an initializer class that registers the component:
 
 ```csharp
 using Rokk.Playwright.Addons;
 
-public class Core : Mod
+[StaticConstructorOnStartup]
+internal static class Initializer
 {
-    public Core(ModContentPack content) : base(content)
+    static Initializer()
     {
         // Register your components with ComponentRegistration if you have any
         ComponentRegistration.RegisterOrigin(new CorporateOrigin());

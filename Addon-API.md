@@ -37,6 +37,7 @@ Here's an example of an initializer class that registers the component:
 
 ```csharp
 using Rokk.Playwright.Addons;
+using Verse;
 
 [StaticConstructorOnStartup]
 internal static class Initializer

@@ -69,8 +69,6 @@ For Boons, Win Conditions and Special Conditions, providing a `DescriptionShort`
 
 Keep in mind that the default translation keys for all components assume the format of `Playwright.Components.(id)`. You are free to override the `Description`, `DescriptionTranslated` and so forth virtual properties in your own component, if you don't need them or want to implement them differently.
 
-You may notice that the `ComponentRegistration` API requires a constructed instance. That means your Component should be safe to construct, even if another DLC/Mod it depends on is not available (`IsAvailable` is false).
-
 Registering Boons, Factions, Win Conditions and Special Conditions works largely the same way. A list of available methods:
 
 - `RegisterOrigin(OriginComponent origin)`

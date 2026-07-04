@@ -104,7 +104,7 @@ The `FadeOutAndWinGame` method above expects a few translation keys to use, to d
 - `WinEnding`: the last text that the player sees, an outro of sorts, such as "Having defeated all your enemies, no one is left to oppose you. You might stay here on this planet, or leave for greener, bloodier pastures. Only time will tell."
 - `WinColonists`: the template text used to list out the "spotlight" colonists. If no spotlight colonists are provided, this text includes everyone (including tame animals). Example: "\n\nThese soldiers have won the battle, and the war:\n\n{0}"
 
-You may want to provide your own list of pawns for the `spotlightPawns` parameter if you only want to show certain colonists here. For instance, the Royal Titles win condition only lists colonists that have the royal title that counted for the win condition.
+You may want to provide your own list of pawns for the `spotlightPawns` parameter if you only want to show certain colonists here. For instance, the Royal Council win condition only lists colonists that have the royal title that counted for the win condition.
 
 The `showLeftBehindPawns` parameter dictates if pawns that aren't in the spotlight should be shown under "These colonists were left behind". This defaults to false, as most win conditions don't involve leaving the planet, and so any non-spotlight pawns are simply excluded from the credits. "In memory of" is always shown by the game for dead colonists.
 

@@ -86,10 +86,12 @@ Let's suppose instead that you want to run some additional custom code. Maybe yo
 A simple example of such:
 ```csharp
 using Rokk.Playwright.Addons;
+using Verse;
 
-public class Core : Mod
+[StaticConstructorOnStartup]
+internal static class Initializer
 {
-    public Core(ModContentPack content) : base(content)
+    static Initializer()
     {
         // If you have any hooks, register them
         HookRegistration.RegisterScenarioPostMutated((playwrightStructure, scenario, parts, dryRun) =>
